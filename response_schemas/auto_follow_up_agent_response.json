@@ -1,0 +1,36 @@
+{
+  "agent_name": "Auto Follow-up Agent",
+  "agent_id": "699f4bcfadf5e5d124afc0f6",
+  "description": "Generates context-aware follow-up suggestions (email draft, SMS text, callback reminder with proposed time) based on the complete Call Intelligence Card data.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "follow_up_type": "string",
+    "email_draft": {
+      "subject": "string",
+      "body": "string"
+    },
+    "sms_text": "string",
+    "callback_reminder": {
+      "proposed_time": "string",
+      "notes": "string"
+    },
+    "priority": "string",
+    "reasoning": "string"
+  },
+  "example_response": {
+    "follow_up_type": "Type of follow-up suggested",
+    "email_draft": {
+      "subject": "sample string",
+      "body": "sample string"
+    },
+    "sms_text": "SMS text if applicable",
+    "callback_reminder": {
+      "proposed_time": "sample string",
+      "notes": "sample string"
+    },
+    "priority": "Follow-up priority",
+    "reasoning": "Why this follow-up type was chosen"
+  }
+}

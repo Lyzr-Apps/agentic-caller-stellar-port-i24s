@@ -1,0 +1,102 @@
+{
+  "project": "CallDesk AI - Intelligent Outbound Calling & Support Platform",
+  "pattern": "manager-subagent",
+  "agents": {
+    "manager": {
+      "name": "Call Intelligence Orchestrator",
+      "agent_id": "699f4bbe491a682589955b32",
+      "role": "Senior Call Center Intelligence Manager and Orchestrator",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.2,
+      "top_p": 1,
+      "managed_agents": [
+        "699f4ba504acb95e62ecb4fe",
+        "699f4ba6f2130afa9fdb1365",
+        "699f4ba6fed3e17529b632c6",
+        "699f4ba6491a682589955b2c"
+      ]
+    },
+    "sub_agents": [
+      {
+        "name": "Call Analysis Agent",
+        "agent_id": "699f4ba504acb95e62ecb4fe",
+        "role": "Expert Call Analyst specializing in customer service and sales call evaluation",
+        "model": "gpt-4.1",
+        "provider": "openai",
+        "temperature": 0.3,
+        "top_p": 1
+      },
+      {
+        "name": "Sentiment Agent",
+        "agent_id": "699f4ba6f2130afa9fdb1365",
+        "role": "Sentiment Analysis Specialist for customer interactions",
+        "model": "gpt-4.1",
+        "provider": "openai",
+        "temperature": 0.2,
+        "top_p": 1
+      },
+      {
+        "name": "Compliance & Quality Agent",
+        "agent_id": "699f4ba6fed3e17529b632c6",
+        "role": "Compliance and Quality Assurance Auditor for customer service calls",
+        "model": "gpt-4.1",
+        "provider": "openai",
+        "temperature": 0.2,
+        "top_p": 1
+      },
+      {
+        "name": "Supervisor Alert Agent",
+        "agent_id": "699f4ba6491a682589955b2c",
+        "role": "Call Escalation and Risk Assessment Specialist",
+        "model": "gpt-4.1",
+        "provider": "openai",
+        "temperature": 0.2,
+        "top_p": 1
+      }
+    ],
+    "independent": [
+      {
+        "name": "Auto Follow-up Agent",
+        "agent_id": "699f4bcfadf5e5d124afc0f6",
+        "role": "Customer Follow-up Strategy Specialist",
+        "model": "gpt-4.1",
+        "provider": "openai",
+        "temperature": 0.5,
+        "top_p": 0.95
+      }
+    ]
+  },
+  "workflow": {
+    "nodes": [
+      {"id": "input_node", "type": "Input", "label": "Call Transcript", "nodeCategory": "input"},
+      {"id": "manager_agent", "type": "Agent", "label": "Call Intelligence Orchestrator", "nodeCategory": "agent", "agent_id": "699f4bbe491a682589955b32"},
+      {"id": "call_analysis_agent", "type": "Agent", "label": "Call Analysis Agent", "nodeCategory": "agent", "agent_id": "699f4ba504acb95e62ecb4fe"},
+      {"id": "sentiment_agent", "type": "Agent", "label": "Sentiment Agent", "nodeCategory": "agent", "agent_id": "699f4ba6f2130afa9fdb1365"},
+      {"id": "compliance_agent", "type": "Agent", "label": "Compliance & Quality Agent", "nodeCategory": "agent", "agent_id": "699f4ba6fed3e17529b632c6"},
+      {"id": "supervisor_alert_agent", "type": "Agent", "label": "Supervisor Alert Agent", "nodeCategory": "agent", "agent_id": "699f4ba6491a682589955b2c"},
+      {"id": "followup_agent", "type": "Agent", "label": "Auto Follow-up Agent", "nodeCategory": "agent", "agent_id": "699f4bcfadf5e5d124afc0f6"},
+      {"id": "output_node", "type": "Output", "label": "Call Intelligence Card", "nodeCategory": "end"}
+    ],
+    "edges": [
+      {"source": "input_node", "target": "manager_agent"},
+      {"source": "manager_agent", "target": "call_analysis_agent"},
+      {"source": "manager_agent", "target": "sentiment_agent"},
+      {"source": "manager_agent", "target": "compliance_agent"},
+      {"source": "manager_agent", "target": "supervisor_alert_agent"},
+      {"source": "call_analysis_agent", "target": "output_node"},
+      {"source": "sentiment_agent", "target": "output_node"},
+      {"source": "compliance_agent", "target": "output_node"},
+      {"source": "supervisor_alert_agent", "target": "output_node"},
+      {"source": "input_node", "target": "followup_agent"}
+    ]
+  },
+  "response_schemas": {
+    "call_analysis_agent": "response_schemas/call_analysis_agent_response.json",
+    "sentiment_agent": "response_schemas/sentiment_agent_response.json",
+    "compliance_quality_agent": "response_schemas/compliance_quality_agent_response.json",
+    "supervisor_alert_agent": "response_schemas/supervisor_alert_agent_response.json",
+    "call_intelligence_orchestrator": "response_schemas/call_intelligence_orchestrator_response.json",
+    "auto_follow_up_agent": "response_schemas/auto_follow_up_agent_response.json"
+  }
+}

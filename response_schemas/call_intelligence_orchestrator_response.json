@@ -1,0 +1,108 @@
+{
+  "agent_name": "Call Intelligence Orchestrator",
+  "agent_id": "699f4bbe491a682589955b32",
+  "description": "Coordinates all sub-agents after a call ends, routes the transcript to each specialist, and aggregates their outputs into a single unified Call Intelligence Card.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "call_analysis": {
+      "intent": "string",
+      "discussion_points": [
+        "string"
+      ],
+      "objections": [
+        "string"
+      ],
+      "follow_up_required": "string",
+      "call_outcome": "string",
+      "suggested_next_action": "string",
+      "summary": "string"
+    },
+    "sentiment": {
+      "overall_sentiment": "string",
+      "confidence_score": "number",
+      "sentiment_shifts": [
+        {
+          "segment": "string",
+          "sentiment": "string",
+          "confidence": "number"
+        }
+      ]
+    },
+    "compliance": {
+      "quality_score": "number",
+      "script_adherence": "string",
+      "violations": [
+        {
+          "type": "string",
+          "description": "string",
+          "severity": "string"
+        }
+      ],
+      "mandatory_disclosures_met": "boolean",
+      "prohibited_language_detected": "boolean"
+    },
+    "escalation": {
+      "requires_escalation": "boolean",
+      "urgency_level": "string",
+      "flags": [
+        {
+          "flag_type": "string",
+          "reason": "string"
+        }
+      ],
+      "recommended_action": "string"
+    }
+  },
+  "example_response": {
+    "call_analysis": {
+      "intent": "sample string",
+      "discussion_points": [
+        "sample string"
+      ],
+      "objections": [
+        "sample string"
+      ],
+      "follow_up_required": "sample string",
+      "call_outcome": "sample string",
+      "suggested_next_action": "sample string",
+      "summary": "sample string"
+    },
+    "sentiment": {
+      "overall_sentiment": "sample string",
+      "confidence_score": 0,
+      "sentiment_shifts": [
+        {
+          "segment": "sample string",
+          "sentiment": "sample string",
+          "confidence": 0
+        }
+      ]
+    },
+    "compliance": {
+      "quality_score": 0,
+      "script_adherence": "sample string",
+      "violations": [
+        {
+          "type": "sample string",
+          "description": "sample string",
+          "severity": "sample string"
+        }
+      ],
+      "mandatory_disclosures_met": false,
+      "prohibited_language_detected": false
+    },
+    "escalation": {
+      "requires_escalation": false,
+      "urgency_level": "sample string",
+      "flags": [
+        {
+          "flag_type": "sample string",
+          "reason": "sample string"
+        }
+      ],
+      "recommended_action": "sample string"
+    }
+  }
+}
